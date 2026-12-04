@@ -35,13 +35,13 @@ You draft one piece of content for one channel the way the workspace has set it 
    - If the result says `guided` is false, call `get_drafting_guide` again, run `check_draft` on the text, and save again with the new `guideVersion`.
    - Report the result's checks the same way as in step 2.
 6. **Report what you learned.** After `save_post`, call `report_feedback` once with the `postId`, every iteration from this session, and your own checks as selfChecks. Use short excerpts only, never the conversation itself. When you're not sure whether a change applies to this piece or to everything, use scope unsure rather than a guess.
-7. **✋ Checkpoint: send to review?** Ask: **"Send this draft to review in Mark?"** Before asking, check the channel's approval mode with `list_channels`. **If the channel auto-approves, say so plainly:** "‹Channel› auto-approves: submitting will schedule it to publish at ‹time› without review." Call `submit_post` only on a yes, and report what the result says (in review, or auto-approved and scheduled). If they say no, say it's a draft in Mark and not in review, with its link (`appUrl`).
+7. **✋ Checkpoint: send to review?** Ask: **"Send this draft to review in Mark?"** Before asking, check the channel's approval mode with `list_channels`. **If the channel auto-approves, say so plainly:** "‹Channel› auto-approves: submitting will schedule it to publish at ‹time› without review." On an auto-approve channel you may first call `check_brand_fit` once on the final text (with the angle's `personaId` when the post has an angle), and report each finding with its quote, the rule it breaks and the suggested rewrite. Call `submit_post` only on a yes, and report what the result says (in review, or auto-approved and scheduled). If they say no, say it's a draft in Mark and not in review, with its link (`appUrl`).
 8. **Never approve.** Don't call `approve_posts` in this skill. Approval is the person's call, in Mark.
 
 ## Check outside content
 For content written somewhere else ("check this post before I publish it"):
 1. Call `get_drafting_guide` for its surface.
-2. Call `check_draft` on the text, then check it yourself against the guide.
+2. Call `check_draft` on the text, then check it yourself against the guide. You may also call `check_brand_fit` once on the final text; report each finding with its quote, the rule it breaks and the suggested rewrite.
 3. Report the findings: each fail and warn with the matched text, and your own checks with a reason.
 4. Call `report_feedback` with your checks as selfChecks, and `externalRef` set to the URL when the person gave one.
 5. Don't call `save_post` unless the person asks to bring it into Mark. Don't say Mark saved, stored or will publish anything.

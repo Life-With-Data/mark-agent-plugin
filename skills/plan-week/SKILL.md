@@ -22,12 +22,12 @@ Call `get_setup_status` and read `rows` for the steps this skill needs: "market"
 
 ## Procedure
 1. **Gather context** (read-only):
-   - `get_brand_context`: voice, pillars, angles, personas, KPI targets.
+   - `get_brand_context`: voice, pillars, angles, personas.
    - `get_calendar` for the week: scheduled posts and open slots.
    - `get_content_performance` for the last 30 days: which pillars and posts gained the most impressions and engagement, and which gained little.
    - `get_search_performance`: rising queries and striking-distance topics worth a post.
    - `list_saved_keywords`: tagged topics the team already cares about.
-2. **Draft the plan.** Call `get_drafting_guide` once for each channel in the plan (`surface` is the channel) and keep each guide and its `guideVersion` for step 4. Each guide says which formats suit that channel and what each is for. For each open slot, give: day and time, channel, pillar, angle, format (for example carousel, reel, thread or text post), a one-line hook, and why it's there (for example "angle X drove 2× engagement last month"). Balance the pillars across the week, mix formats instead of repeating one, keep promotional posts a small share, don't repeat an angle on the same channel, and respect existing scheduled posts.
+2. **Draft the plan.** Call `get_drafting_guide` once for each channel in the plan (`surface` is the channel) and keep each guide and its `guideVersion` for step 4. Each guide says which formats suit that channel and what each is for. For each open slot, give: day and time, channel, pillar, angle, format (for example carousel, reel, thread or text post), a one-line hook, and why it's there (for example "angle X drove 2× engagement last month"). Balance the pillars across the week, mix formats instead of repeating one, keep promotional posts a small share, don't repeat an angle on the same channel, don't open two posts on the same channel with the same kind of hook in a week (the guide's hook formulas), and respect existing scheduled posts.
 3. **✋ Checkpoint 1: plan approval.** Show the plan as a table and ask: **"Here's the plan for ‹week›. Shall I write these ‹N› drafts? Tell me what to change first."** Don't create anything until the user says yes.
 4. **Write each draft:**
    - Follow each channel's guide from step 2 exactly. If the user changed the plan or a brand rule since then, call `get_drafting_guide` again for that channel.
