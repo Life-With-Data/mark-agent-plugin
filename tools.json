@@ -1,5 +1,5 @@
 {
-  "$comment": "Lockfile of 110 Mark MCP tool names, titles and annotations matching the live server. scripts/check-skills.mjs fails if a skill references a tool not listed here. Update in the same PR as any server-side rename.",
+  "$comment": "Lockfile of 114 Mark MCP tool names, titles and annotations matching the live server. scripts/check-skills.mjs fails if a skill references a tool not listed here. Update in the same PR as any server-side rename.",
   "server": "https://app.use-mark.com/mcp",
   "tools": [
     {
@@ -67,6 +67,18 @@
     {
       "name": "list_pinterest_boards",
       "title": "List Pinterest Boards",
+      "group": "Workspace and brand",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "paid": false
+    },
+    {
+      "name": "list_youtube_playlists",
+      "title": "List YouTube Playlists",
       "group": "Workspace and brand",
       "annotations": {
         "readOnlyHint": true,
@@ -401,6 +413,18 @@
       "paid": false
     },
     {
+      "name": "check_brand_fit",
+      "title": "Check Brand Fit",
+      "group": "Posts, review, and calendar",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "paid": false
+    },
+    {
       "name": "save_post",
       "title": "Save Post",
       "group": "Posts, review, and calendar",
@@ -581,6 +605,18 @@
     {
       "name": "edit_published_post",
       "title": "Edit Published Post",
+      "group": "Posts, review, and calendar",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "paid": false
+    },
+    {
+      "name": "start_page_edit",
+      "title": "Start Page Edit",
       "group": "Posts, review, and calendar",
       "annotations": {
         "readOnlyHint": false,
@@ -941,6 +977,18 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "paid": false
+    },
+    {
+      "name": "set_competitor_markets",
+      "title": "Set Competitor Markets",
+      "group": "Keywords and competitors",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       },
       "paid": false
