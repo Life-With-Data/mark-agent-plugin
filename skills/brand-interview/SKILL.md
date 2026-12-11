@@ -1,7 +1,7 @@
 ---
 name: brand-interview
 description: Sets up a brand in Mark from the brand's own files and a short interview with the owner - positioning, voice, doctrine, phrases Mark should block or warn on, and the facts drafts may state - and saves each part only after the owner approves it. Re-run it to add to what Mark already has. Use when the user wants to set up or update their brand rules in Mark, onboard a new brand, or says things like "set up our brand rules in Mark", "teach Mark how we write" or "get Mark ready to draft for us". Run it from the brand's own folder.
-metadata: { mark-summary: "Set up your brand voice and rules from your files, with your OK." }
+metadata: { mark-summary: "Set up your brand voice and rules from your files, saving each one only after you approve it." }
 ---
 
 # Brand interview
