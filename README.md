@@ -3,7 +3,7 @@
 Connect Claude, ChatGPT, Grok, Cursor, VS Code, Codex, Windsurf and other AI agents to your [Mark](https://www.use-mark.com) workspace. From your agent you can plan and draft posts, send them to review, approve what's waiting on you, check how content and search are performing, see how AI assistants find you, and research keywords. The agent acts as you, in the one workspace you pick when you sign in.
 
 This repo is:
-- **the `mark` plugin:** Mark's MCP server plus its skills, for Claude Code, Claude, ChatGPT, Cursor, VS Code, Codex, Grok Bot and other clients that read Claude, Cursor or [Agent Plugins](https://agent-plugins.org) manifests;
+- **the `mark` plugin:** Mark's MCP server plus its skills, for Claude Code, Claude, ChatGPT, Cursor, VS Code, GitHub Copilot CLI, Codex, Gemini CLI, Factory Droid, Grok and other clients that read Claude, Cursor, Gemini or [Agent Plugins](https://agent-plugins.org) manifests;
 - **the `mark-gtm` marketplace** that lists it.
 
 The Mark MCP server (`https://app.use-mark.com/mcp`) is live. **116 tools.** Sign in, pick a workspace, click Allow.
@@ -61,23 +61,40 @@ Until Mark is listed in the Cursor Marketplace, install the plugin as a local pl
 ```bash
 git clone https://github.com/Life-With-Data/mark-agent-plugin ~/.cursor/plugins/local/mark
 ```
-Restart Cursor (or run **Developer: Reload Window**). Then go to **Settings → MCP**, choose **Connect** next to mark, sign in, and pick your workspace. The plugin adds the skills and a rule that tells Cursor's agent when to use Mark. To update, run `git pull` in that folder.
+Restart Cursor (or run **Developer: Reload Window**). Then open **Customize**, find **mark** under **MCPs**, choose **Sign In**, and pick your workspace. The plugin adds the skills and a rule that tells Cursor's agent when to use Mark. To update, run `git pull` in that folder.
 
 ### Cursor: MCP only
 [**Add to Cursor**](https://cursor.com/en/install-mcp?name=mark&config=eyJ1cmwiOiJodHRwczovL2FwcC51c2UtbWFyay5jb20vbWNwIn0%3D), or add this to `~/.cursor/mcp.json`:
 ```json
 { "mcpServers": { "mark": { "url": "https://app.use-mark.com/mcp" } } }
 ```
-Then go to **Settings → MCP** and choose **Connect** next to mark. This gives the tools without the skills. For the skills, use the plugin above or [Skills only](#skills-only-any-agent) below.
+Then open **Customize**, find **mark** under **MCPs**, and choose **Sign In**. This gives the tools without the skills. For the skills, use the plugin above or [Skills only](#skills-only-any-agent) below.
 
-### VS Code (GitHub Copilot)
+### VS Code (GitHub Copilot): plugin (MCP + skills)
+Run **Chat: Install Plugin from Source** from the Command Palette and paste `https://github.com/Life-With-Data/mark-agent-plugin`. Agent plugins need `chat.plugins.enabled` switched on. Start the **mark** server when VS Code asks, then sign in and pick your workspace.
+
+### GitHub Copilot CLI: plugin (MCP + skills)
+```bash
+copilot plugin install Life-With-Data/mark-agent-plugin
+```
+Then run `/mcp` in a session and sign in when prompted. To update, run `copilot plugin update mark`.
+
+### VS Code (GitHub Copilot): MCP only
 [**Install in VS Code**](https://vscode.dev/redirect/mcp/install?name=mark&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.use-mark.com%2Fmcp%22%7D), or add this to `.vscode/mcp.json`:
 ```json
 { "servers": { "mark": { "type": "http", "url": "https://app.use-mark.com/mcp" } } }
 ```
 Choose **Start** above the server entry, then sign in.
 
-### Codex (CLI, IDE extension, app)
+### Codex CLI: plugin (MCP + skills)
+```bash
+codex plugin marketplace add Life-With-Data/mark-agent-plugin
+codex plugin add mark@mark-gtm
+codex mcp login mark
+```
+To update, run `codex plugin marketplace upgrade mark-gtm`. The Codex IDE extension doesn't load plugins; use the MCP-only steps below.
+
+### Codex (CLI, IDE extension, app): MCP only
 ```bash
 codex mcp add mark --url https://app.use-mark.com/mcp
 codex mcp login mark
@@ -87,6 +104,31 @@ Or add this to `~/.codex/config.toml`:
 [mcp_servers.mark]
 url = "https://app.use-mark.com/mcp"
 ```
+
+### Gemini CLI: extension (MCP + skills)
+```bash
+gemini extensions install https://github.com/Life-With-Data/mark-agent-plugin --auto-update
+```
+Then start `gemini` and run `/mcp auth mark`. Sign in and pick your workspace. To update by hand, run `gemini extensions update mark`.
+
+### Factory Droid: plugin (MCP + skills)
+```bash
+droid plugin marketplace add Life-With-Data/mark-agent-plugin
+droid plugin install mark@mark-agent-plugin --scope user
+```
+Then start `droid`, run `/mcp`, and authenticate **mark**.
+
+### Grok Build: plugin (MCP + skills)
+```bash
+grok plugin install Life-With-Data/mark-agent-plugin --trust
+```
+Sign in to **mark** when Grok asks. To update, run `grok plugin update mark`.
+
+### Hermes Agent
+```bash
+hermes mcp add mark --url https://app.use-mark.com/mcp --auth oauth
+```
+For the skills, see [Skills only](#skills-only-any-agent).
 
 ### Windsurf
 Add this to `~/.codeium/windsurf/mcp_config.json`, then refresh the MCP panel and sign in:
@@ -121,6 +163,7 @@ The skills need the Mark MCP connection above to do anything.
 .cursor-plugin/plugin.json       Cursor plugin manifest (name: mark)
 .cursor-plugin/marketplace.json  Cursor marketplace (name: mark-gtm)
 .mcp.json                        MCP config for Claude and Cursor (remote HTTP)
+gemini-extension.json            Gemini CLI extension manifest (name: mark)
 plugin.json, mcp.json            Agent Plugins 1.0 manifests (same plugin, other clients);
                                  plugin.json's extensions.com.openai is the ChatGPT/Codex listing
 skills/<name>/SKILL.md           The skills (Agent Skills format), synced from Mark
@@ -138,7 +181,7 @@ npx @anthropic-ai/claude-code plugin validate --strict .claude-plugin/marketplac
 npx @anthropic-ai/claude-code plugin validate --strict .claude-plugin/plugin.json
 npx @anthropic-ai/claude-code plugin validate --strict skills
 ```
-Mark's CI opens a pull request here after each production deploy that syncs `skills/` and `tools.json` and bumps `version` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `plugin.json`, `.cursor-plugin/plugin.json` and `.cursor-plugin/marketplace.json` together. CI fails if a skill, rule or OpenAI review case references a tool that doesn't exist, a manifest's version drifts, a listing image is missing, or a manifest carries secrets or server headers.
+Mark's CI opens a pull request here after each production deploy that syncs `skills/` and `tools.json` and bumps `version` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `plugin.json`, `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` and `gemini-extension.json` together. CI fails if a skill, rule or OpenAI review case references a tool that doesn't exist, a manifest's version drifts, a listing image is missing, or a manifest carries secrets or server headers.
 
 Issues and security reports: see [SECURITY.md](SECURITY.md).
 

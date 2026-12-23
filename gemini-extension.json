@@ -1,0 +1,10 @@
+{
+  "name": "mark",
+  "version": "0.2.11",
+  "description": "Plan, review and approve social posts, check search and AI-assistant visibility, and research keywords in your Mark workspace. Connects to Mark's MCP server and adds marketing skills.",
+  "mcpServers": {
+    "mark": {
+      "httpUrl": "https://app.use-mark.com/mcp"
+    }
+  }
+}

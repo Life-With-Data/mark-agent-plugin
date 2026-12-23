@@ -120,6 +120,15 @@ if (cursorMarket) {
   if (cursorMarket.plugins?.[0]?.version !== claude.version) err(`.cursor-plugin/marketplace.json: plugin version ${cursorMarket.plugins?.[0]?.version} differs from .claude-plugin/plugin.json ${claude.version}`);
 }
 
+// Gemini CLI extension (also read by Gemini Code Assist): same name, version and URL.
+const gemini = tryJ("gemini-extension.json");
+if (gemini) {
+  if (gemini.name !== "mark") err(`gemini-extension.json: name must be "mark" (is "${gemini.name}")`);
+  if (gemini.version !== claude.version) err(`gemini-extension.json: version ${gemini.version} differs from .claude-plugin/plugin.json ${claude.version}`);
+  // httpUrl is streamable HTTP in both Gemini CLI and Qwen Code; `url` means SSE in Qwen.
+  if (gemini.mcpServers?.mark?.httpUrl !== url) err(`gemini-extension.json: mcpServers.mark.httpUrl must be ${url}`);
+}
+
 // Cursor rules may only name tools that exist.
 const rulesPath = typeof cursor?.rules === "string" ? cursor.rules : "rules";
 const rulesDir = join(root, rulesPath);
@@ -168,6 +177,7 @@ const scan = (file, v, path = "") => {
 };
 scan("plugin.json", ap);
 scan("mcp.json", mcpAp);
+if (gemini) scan("gemini-extension.json", gemini);
 
 for (const w of warn) console.log(`! ${w}`);
 for (const e of errors) console.error(`✗ ${e}`);
