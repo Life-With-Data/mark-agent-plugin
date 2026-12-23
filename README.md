@@ -165,12 +165,14 @@ The skills need the Mark MCP connection above to do anything.
 .mcp.json                        MCP config for Claude and Cursor (remote HTTP)
 gemini-extension.json            Gemini CLI extension manifest (name: mark)
 plugin.json, mcp.json            Agent Plugins 1.0 manifests (same plugin, other clients);
-                                 plugin.json's extensions.com.openai is the ChatGPT/Codex listing
+                                 plugin.json's extensions.com.openai is the ChatGPT/Codex listing;
+                                 mcp.json stays plain 1.0.0 (no extensions on the server)
 skills/<name>/SKILL.md           The skills (Agent Skills format), synced from Mark
 rules/mark.mdc                   Cursor rule: when to use Mark (agent-requested)
 assets/logo.svg                  Plugin logo
 tools.json                       Lockfile of 116 Mark MCP tool names, titles and annotations
 scripts/check-skills.mjs         Checks skills, tool references and manifests (run in CI)
+scripts/build-openai-zip.mjs     Builds the OpenAI upload ZIP and adds OpenAI's sign-in block to its mcp.json
 ```
 
 ## Development

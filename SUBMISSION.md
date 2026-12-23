@@ -54,13 +54,13 @@ Portal: OpenAI Platform, Plugins (ZIP upload, automated checks, domain verificat
 
 **What the package is.** The root Agent Plugins `plugin.json` with OpenAI's listing, review and publication fields under `extensions.com.openai`, root `mcp.json` (the same `https://app.use-mark.com/mcp`), `skills/` and `assets/logo.svg`. With `extensions.com.openai` present, OpenAI ignores `.codex-plugin/`, and the portal generates the Codex files, so one listing covers ChatGPT and Codex. There is no `.codex-plugin/`, no `apps`, no hooks and no screenshots (Mark has no custom UI).
 
-**Sign-in settings.** `mcp.json` declares `mcpServers.mark.extensions["com.openai"].auth`: `type` `oauth`, Clerk's `authorizationUrl` and `tokenUrl`, and `client.mode` `cimd` (Client ID Metadata Document, the mode ChatGPT picked in the 2026-12-11 connect test). OpenAI requires the block for a new public listing with a remote MCP server, even though Clerk publishes discovery metadata. Without it, the upload fails with `mcp_auth_incomplete`. In CIMD mode, `client` holds only `mode`. `check-skills.mjs` fails if the block is missing or differs from these values. CI removes `extensions` from each server before the Agent Plugins schema check, because that schema (1.0.0) doesn't allow it.
+**Sign-in settings.** The ZIP's `mcp.json` declares `mcpServers.mark.extensions["com.openai"].auth`: `type` `oauth`, Clerk's `authorizationUrl` and `tokenUrl`, and `client.mode` `cimd` (Client ID Metadata Document, the mode ChatGPT picked in the 2026-12-11 connect test). OpenAI requires the block for a new public listing with a remote MCP server, even though Clerk publishes discovery metadata. Without it, the upload fails with `mcp_auth_incomplete`. In CIMD mode, `client` holds only `mode`. `scripts/build-openai-zip.mjs` adds the block when it builds the ZIP. The repo's own `mcp.json` must not carry it: Agent Plugins 1.0.0 allows no extra keys on a server, so with the block Qwen Code skips the server and awesome-copilot's intake rejects the plugin. `check-skills.mjs` fails if `mcp.json` has it, and CI builds the ZIP and checks the block is inside.
 
 **Setup skill.** `extensions.com.openai.onboardingSkill` is `./skills/get-started/SKILL.md`. ChatGPT runs that skill when the user runs setup. It is a hand edit; the sync job never writes it, and only bumps `version` in the root manifest.
 
-**Build the ZIP** from the repo root. It holds only `plugin.json`, `mcp.json`, `skills/` and `assets/`, with no hidden files:
+**Build the ZIP** from the repo root. It holds only `plugin.json`, `mcp.json` (with the sign-in block), `skills/` and `assets/`, with no hidden files:
 ```bash
-node scripts/check-skills.mjs && v=$(node -p 'require("./plugin.json").version') && rm -f "mark-$v.zip" && zip -qrX "mark-$v.zip" plugin.json mcp.json skills assets -x '.*' '*/.*' && unzip -l "mark-$v.zip"
+node scripts/build-openai-zip.mjs && unzip -l mark-*.zip
 ```
 OpenAI needs a new semver on every upload. Build from a version that has never been uploaded. The sync job bumps it, or bump it by hand (Release process below). `*.zip` is gitignored.
 
@@ -78,14 +78,13 @@ OpenAI needs a new semver on every upload. Build from a version that has never b
 ## 5. Other directories (later)
 - [ ] **xAI / Grok connectors:** custom connectors work today; check for a public directory.
 - [ ] **Muse platform** (muse.ai/platform, "Existing MCP", OAuth with PKCE): Muse's MCP support is not documented officially. Verify before submitting.
-- [ ] **Agent Plugins registries** (VS Code/Copilot, Codex, Kiro, Hermes, Grok Bot): the root `plugin.json` is schema-valid, and so is `mcp.json` apart from its OpenAI `extensions` block (CI checks both). A registry that validates strictly may reject that block. Submit where a registry exists.
+- [ ] **Agent Plugins registries** (VS Code/Copilot, Codex, Kiro, Hermes, Grok Bot): the root `plugin.json` and `mcp.json` are both schema-valid (CI checks both). Submit where a registry exists.
 - [ ] **Gemini CLI gallery** (geminicli.com/extensions): `gemini-extension.json` is at the root and passes `gemini extensions validate` (CI). Listing needs the GitHub topic `gemini-cli-extension` on this repo; the gallery crawls daily. **Anthony's OK required** to add the topic.
-- [ ] **GitHub Copilot CLI and VS Code** (`github/awesome-copilot`, the default marketplace): filed through its external-plugin issue form with a release tag and its full commit SHA. This repo has no tags yet.
+- [ ] **GitHub Copilot CLI and VS Code** (`github/awesome-copilot`, the default marketplace): filed as github/awesome-copilot#7464 through its external-plugin issue form, with a release tag and its full commit SHA. Its intake checks `mcp.json` against Agent Plugins 1.0.0 with no exceptions. After a fix, push a new tag, update the ref, SHA and version in the issue, and comment `/rerun-intake`.
 - [ ] **Kiro powers** (kiro.dev/powers/submit) and **Antigravity** (partner intake form): both read the root `plugin.json`. Run `agy plugin validate .` before the Antigravity form.
-- [ ] **Qwen Code:** installs the skills from the root `plugin.json` but skips the MCP server, because Agent Plugins 1.0.0 does not allow the `extensions` block on a server. Schema 1.1.0 allows it; Codex and VS Code accept only 1.0.0 today, so the schema stays at 1.0.0.
 - [ ] **Skills directories** (`npx skills` / skills.sh): works from GitHub without a listing.
 
 ## Release process
 1. Bump `version` in all six manifests: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (plugin entry and metadata), `plugin.json`, `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` (plugin entry) and `gemini-extension.json`. Mark's sync job does this after each production deploy.
 2. Update `tools.json` if the server's tools changed. `node scripts/check-skills.mjs` must pass.
-3. Tag `vX.Y.Z` and write short release notes.
+3. Tag `vX.Y.Z`. awesome-copilot reviews a tag and its commit SHA, so a listed version needs one.

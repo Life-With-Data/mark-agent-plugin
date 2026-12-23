@@ -4,13 +4,12 @@
 //  - body under 500 lines
 //  - every `snake_case` tool reference exists in tools.json (enum values allowlisted below)
 // Also checks the JSON manifests parse and agree on name/version/URL, that mcp.json
-// declares the exact OAuth block OpenAI's upload requires, that the
+// carries no keys Agent Plugins 1.0.0 forbids, that the
 // Cursor manifest's paths exist, that Cursor rules name only real tools, that the OpenAI
 // listing's image paths exist and its review cases name real tools, and that neither Agent
 // Plugins manifest carries secrets or server headers. No dependencies.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { isDeepStrictEqual } from "node:util";
 
 const root = new URL("..", import.meta.url).pathname;
 const errors = [];
@@ -87,15 +86,11 @@ if (market.name !== "mark-gtm") err("marketplace name must be \"mark-gtm\"");
 if (claude.version !== ap.version || market.plugins[0].version !== claude.version) err("versions differ across plugin.json / marketplace.json");
 const url = lock.server;
 if (mcpClaude.mcpServers.mark.url !== url || mcpAp.mcpServers.mark.url !== url) err(`MCP URL must be ${url} in .mcp.json and mcp.json`);
-// OpenAI rejects an upload without this block (mcp_auth_incomplete). In CIMD mode, client holds only mode.
-const openaiAuth = {
-  type: "oauth",
-  authorizationUrl: "https://clerk.use-mark.com/oauth/authorize",
-  tokenUrl: "https://clerk.use-mark.com/oauth/token",
-  client: { mode: "cimd" },
-};
-const auth = mcpAp.mcpServers.mark.extensions?.["com.openai"]?.auth;
-if (!isDeepStrictEqual(auth, openaiAuth)) err(`mcp.json: mcpServers.mark.extensions["com.openai"].auth must be exactly ${JSON.stringify(openaiAuth)} (is ${JSON.stringify(auth) ?? "missing"})`);
+// Agent Plugins 1.0.0 allows only type, url and headers on a server. OpenAI's sign-in block
+// (extensions["com.openai"].auth) is added by scripts/build-openai-zip.mjs, never kept here.
+for (const k of Object.keys(mcpAp.mcpServers.mark)) {
+  if (!["type", "url", "headers"].includes(k)) err(`mcp.json: mcpServers.mark.${k} is not allowed by Agent Plugins 1.0.0 (the OpenAI auth block belongs in scripts/build-openai-zip.mjs)`);
+}
 
 // Cursor manifests agree with the Claude one, and every path they name exists.
 const tryJ = (p) => {
