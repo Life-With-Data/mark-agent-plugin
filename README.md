@@ -183,7 +183,12 @@ npx @anthropic-ai/claude-code plugin validate --strict skills
 ```
 Mark's CI opens a pull request here after each production deploy that syncs `skills/` and `tools.json` and bumps `version` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `plugin.json`, `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` and `gemini-extension.json` together. CI fails if a skill, rule or OpenAI review case references a tool that doesn't exist, a manifest's version drifts, a listing image is missing, or a manifest carries secrets or server headers.
 
-Issues and security reports: see [SECURITY.md](SECURITY.md).
+## Support and privacy
+
+- Support: [use-mark.com/support](https://www.use-mark.com/support)
+- Privacy policy: [use-mark.com/legal/privacy](https://www.use-mark.com/legal/privacy)
+- Terms: [use-mark.com/legal/terms](https://www.use-mark.com/legal/terms)
+- Security reports: [SECURITY.md](SECURITY.md)
 
 ## License
 
