@@ -62,7 +62,7 @@ Portal: OpenAI Platform, Plugins (ZIP upload, automated checks, domain verificat
 ```bash
 node scripts/check-skills.mjs && v=$(node -p 'require("./plugin.json").version') && rm -f "mark-$v.zip" && zip -qrX "mark-$v.zip" plugin.json mcp.json skills assets -x '.*' '*/.*' && unzip -l "mark-$v.zip"
 ```
-OpenAI needs a new semver on every upload. Build from a version the sync job has bumped, not a reused one. `*.zip` is gitignored.
+OpenAI needs a new semver on every upload. Build from a version that has never been uploaded. The sync job bumps it, or bump it by hand (Release process below). `*.zip` is gitignored.
 
 - [x] Listing fields in `extensions.com.openai.interface`: name, short and long description, developer, category, capabilities, the four HTTPS listing URLs, 3 default prompts, brand color (Navy `#16245A`), `logo` and `composerIcon` (`./assets/logo.svg`).
 - [x] `onboardingSkill` is `./skills/get-started/SKILL.md` (hand edit, MRK-1175). `check-skills.mjs` fails if that path does not exist.
