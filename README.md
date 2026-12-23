@@ -8,7 +8,7 @@ This repo is:
 
 The Mark MCP server (`https://app.use-mark.com/mcp`) is live. **116 tools.** Sign in, pick a workspace, click Allow.
 
-Full guide: **[Use Mark from AI agents](https://docs.use-mark.com/docs/use-mark-from-ai-agents)**
+Full guide: **[Use Mark from AI agents](https://docs.use-mark.com/use-mark-from-ai-agents)**
 
 ## Skills
 
@@ -54,7 +54,7 @@ Until Mark is listed in ChatGPT's plugin directory, add it as a custom MCP serve
 Go to **grok.com/connectors → New Connector → Custom**, paste the URL, and sign in. On Business and Enterprise, an admin provisions the connector in the xAI console first.
 
 ### Grok Bot
-Tell your bot: *"Add a custom MCP server called mark at https://app.use-mark.com/mcp"*. Confirm, then click **Authorize** on the connect card and pick your workspace. Team admins may need to allow the URL in the MCP allowlist.
+Until Mark is listed in the Grok plugin marketplace, add it as a custom connector. Open **Connect apps**, choose **Add a custom connector**, then **Remote HTTPS**, and paste the URL. Or tell your bot: *"Add a custom MCP server called mark at https://app.use-mark.com/mcp"*. Click **Authorize** on the connect card and pick your workspace. A custom connector adds the MCP server only. For the skills too, a team admin can import this repo as a Team Marketplace (**Dashboard → Plugins & MCPs**). On some plans an admin must allow the connector first.
 
 ### Cursor: plugin (MCP + skills)
 Until Mark is listed in the Cursor Marketplace, install the plugin as a local plugin:
@@ -75,7 +75,8 @@ Run **Chat: Install Plugin from Source** from the Command Palette and paste `htt
 
 ### GitHub Copilot CLI: plugin (MCP + skills)
 ```bash
-copilot plugin install Life-With-Data/mark-agent-plugin
+copilot plugin marketplace add Life-With-Data/mark-agent-plugin
+copilot plugin install mark@mark-gtm
 ```
 Then run `/mcp` in a session and sign in when prompted. To update, run `copilot plugin update mark`.
 
@@ -113,7 +114,7 @@ Then start `gemini` and run `/mcp auth mark`. Sign in and pick your workspace. T
 
 ### Factory Droid: plugin (MCP + skills)
 ```bash
-droid plugin marketplace add Life-With-Data/mark-agent-plugin
+droid plugin marketplace add https://github.com/Life-With-Data/mark-agent-plugin
 droid plugin install mark@mark-agent-plugin --scope user
 ```
 Then start `droid`, run `/mcp`, and authenticate **mark**.
@@ -122,7 +123,7 @@ Then start `droid`, run `/mcp`, and authenticate **mark**.
 ```bash
 grok plugin install Life-With-Data/mark-agent-plugin --trust
 ```
-Sign in to **mark** when Grok asks. To update, run `grok plugin update mark`.
+Sign in to **mark** when Grok asks. To update, run `grok plugin update mark`. This repo is also a Grok marketplace: `grok plugin marketplace add Life-With-Data/mark-agent-plugin`, then `grok plugin install mark --trust`.
 
 ### Hermes Agent
 ```bash
@@ -137,7 +138,7 @@ Add this to `~/.codeium/windsurf/mcp_config.json`, then refresh the MCP panel an
 ```
 
 ### Muse (Meta)
-Muse doesn't document MCP support yet. **Muse Code** supports remote MCP servers: add an `mcp_servers` entry named `mark` with transport `streamable_http` and the URL above, then run `muse mcp login mark`. We'll update this section when the Muse app supports custom connectors officially.
+Mark isn't listed on the [Muse Connector Platform](https://platform.muse.ai/docs) yet. **Muse Code** supports remote MCP servers: in `~/.config/muse/settings.json` (which needs `"schema_version": 1`), add an `mcp_servers` entry named `mark` with transport `streamable_http` and the URL above, then run `muse mcp login mark`.
 
 ### Other MCP clients
 Any client that supports remote MCP over streamable HTTP with OAuth works with the URL above.
