@@ -4,14 +4,15 @@
 // Its mcp.json is the repo's plus the sign-in block OpenAI requires
 // (mcp_auth_incomplete without it). The block is added here and not kept in the
 // repo's mcp.json, because Agent Plugins 1.0.0 allows no extra keys on a server:
-// with it, Qwen Code skips the server and awesome-copilot rejects the plugin.
+// with it, Codex CLI and Qwen Code drop the server and awesome-copilot rejects the plugin.
 // Needs the `zip` command. No dependencies.
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 // In CIMD mode, client holds only mode. If Clerk's domain moves, change it here.
 const OPENAI_AUTH = {
   type: "oauth",
@@ -21,6 +22,14 @@ const OPENAI_AUTH = {
 };
 
 execFileSync("node", [join(root, "scripts/check-skills.mjs")], { stdio: "inherit" });
+
+// Only committed files go in the ZIP: zip follows symlinks and would pack stray or ignored files.
+const stray = execFileSync("git", ["status", "--porcelain", "--ignored", "--", "plugin.json", "mcp.json", "skills", "assets"], { cwd: root, encoding: "utf8" })
+  .split("\n").filter((l) => l && !l.endsWith(".DS_Store"));
+if (stray.length) {
+  console.error(`Uncommitted or ignored files would enter the ZIP:\n${stray.join("\n")}`);
+  process.exit(1);
+}
 
 const { version } = JSON.parse(readFileSync(join(root, "plugin.json"), "utf8"));
 const mcp = JSON.parse(readFileSync(join(root, "mcp.json"), "utf8"));
@@ -35,7 +44,8 @@ try {
   const out = join(root, `mark-${version}.zip`);
   rmSync(out, { force: true });
   execFileSync("zip", ["-qrX", out, "plugin.json", "mcp.json", "skills", "assets", "-x", ".*", "*/.*"], { cwd: stage, stdio: "inherit" });
-  console.log(`Built mark-${version}.zip`);
+  execFileSync("unzip", ["-l", out], { stdio: "inherit" });
+  console.log(`Built ${out}`);
 } finally {
   rmSync(stage, { recursive: true, force: true });
 }

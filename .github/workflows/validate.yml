@@ -49,5 +49,5 @@ jobs:
           set -euo pipefail
           node scripts/build-openai-zip.mjs
           zip=$(ls mark-*.zip)
-          unzip -p "$zip" mcp.json | jq -e '.mcpServers.mark.extensions["com.openai"].auth | .type == "oauth" and .client == {mode: "cimd"} and (.authorizationUrl | startswith("https://")) and (.tokenUrl | startswith("https://"))'
+          unzip -p "$zip" mcp.json | jq -e '.mcpServers.mark.extensions["com.openai"].auth == {type: "oauth", authorizationUrl: "https://clerk.use-mark.com/oauth/authorize", tokenUrl: "https://clerk.use-mark.com/oauth/token", client: {mode: "cimd"}}'
           if unzip -Z1 "$zip" | grep -E '(^|/)\.'; then echo "::error::hidden file in the ZIP"; exit 1; fi

@@ -54,13 +54,13 @@ Portal: OpenAI Platform, Plugins (ZIP upload, automated checks, domain verificat
 
 **What the package is.** The root Agent Plugins `plugin.json` with OpenAI's listing, review and publication fields under `extensions.com.openai`, root `mcp.json` (the same `https://app.use-mark.com/mcp`), `skills/` and `assets/logo.svg`. With `extensions.com.openai` present, OpenAI ignores `.codex-plugin/`, and the portal generates the Codex files, so one listing covers ChatGPT and Codex. There is no `.codex-plugin/`, no `apps`, no hooks and no screenshots (Mark has no custom UI).
 
-**Sign-in settings.** The ZIP's `mcp.json` declares `mcpServers.mark.extensions["com.openai"].auth`: `type` `oauth`, Clerk's `authorizationUrl` and `tokenUrl`, and `client.mode` `cimd` (Client ID Metadata Document, the mode ChatGPT picked in the 2026-12-11 connect test). OpenAI requires the block for a new public listing with a remote MCP server, even though Clerk publishes discovery metadata. Without it, the upload fails with `mcp_auth_incomplete`. In CIMD mode, `client` holds only `mode`. `scripts/build-openai-zip.mjs` adds the block when it builds the ZIP. The repo's own `mcp.json` must not carry it: Agent Plugins 1.0.0 allows no extra keys on a server, so with the block Qwen Code skips the server and awesome-copilot's intake rejects the plugin. `check-skills.mjs` fails if `mcp.json` has it, and CI builds the ZIP and checks the block is inside.
+**Sign-in settings.** The ZIP's `mcp.json` declares `mcpServers.mark.extensions["com.openai"].auth`: `type` `oauth`, Clerk's `authorizationUrl` and `tokenUrl`, and `client.mode` `cimd` (Client ID Metadata Document, the mode ChatGPT picked in the 2026-12-11 connect test). OpenAI requires the block for a new public listing with a remote MCP server, even though Clerk publishes discovery metadata. Without it, the upload fails with `mcp_auth_incomplete`. In CIMD mode, `client` holds only `mode`. `scripts/build-openai-zip.mjs` adds the block when it builds the ZIP. The repo's own `mcp.json` must not carry it: Agent Plugins 1.0.0 allows no extra keys on a server, so with the block Codex CLI and Qwen Code drop the server and awesome-copilot's intake rejects the plugin. `check-skills.mjs` fails if `mcp.json` has it, and CI builds the ZIP and checks the block is inside.
 
 **Setup skill.** `extensions.com.openai.onboardingSkill` is `./skills/get-started/SKILL.md`. ChatGPT runs that skill when the user runs setup. It is a hand edit; the sync job never writes it, and only bumps `version` in the root manifest.
 
 **Build the ZIP** from the repo root. It holds only `plugin.json`, `mcp.json` (with the sign-in block), `skills/` and `assets/`, with no hidden files:
 ```bash
-node scripts/build-openai-zip.mjs && unzip -l mark-*.zip
+node scripts/build-openai-zip.mjs
 ```
 OpenAI needs a new semver on every upload. Build from a version that has never been uploaded. The sync job bumps it, or bump it by hand (Release process below). `*.zip` is gitignored.
 
