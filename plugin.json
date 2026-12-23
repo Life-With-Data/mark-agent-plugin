@@ -36,9 +36,9 @@
           "Research and save keywords"
         ],
         "websiteURL": "https://www.use-mark.com",
-        "supportURL": "https://github.com/Life-With-Data/mark-agent-plugin/issues",
-        "privacyPolicyURL": "https://www.lifewithdata.org/privacy",
-        "termsOfServiceURL": "https://www.lifewithdata.org/terms",
+        "supportURL": "https://www.use-mark.com/support",
+        "privacyPolicyURL": "https://www.use-mark.com/legal/privacy",
+        "termsOfServiceURL": "https://www.use-mark.com/legal/terms",
         "defaultPrompt": [
           "What's waiting for my review in Mark?",
           "What did my latest site audit find?",
