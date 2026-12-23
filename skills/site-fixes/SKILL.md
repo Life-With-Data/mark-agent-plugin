@@ -1,7 +1,7 @@
 ---
 name: site-fixes
 description: Turns Mark's site audit, AI-agent readiness scan and Google Search Console data into a prioritized, plain-English fix list for the website owner - indexing problems, broken pages, missing structured data, slow pages - with the evidence for each. Use when the user asks what's wrong with their website, why a page isn't indexed or ranking, for an SEO or technical audit, or what to fix first. Advice only; Mark never edits the site.
-metadata: { mark-summary: "Read the site audit and say what to fix first." }
+metadata: { mark-summary: "Read the site audit and say what to fix first. Mark never edits the site." }
 ---
 
 # Site fixes
@@ -11,11 +11,12 @@ You produce a short, prioritized fix list that a developer or site owner can act
 ## Before you start
 - If Mark tools aren't available, stop and tell the user: "Connect Mark first: https://docs.use-mark.com/docs/use-mark-from-ai-agents".
 - If more than one Mark connection is available (one per workspace, often named like `mark-acme`), use the one for the workspace the user named and stick with it for the whole run. If they didn't name one, ask which workspace.
-- Call `get_workspace`, then `list_sites`. Use the primary site unless the user names another.
+- Call `get_workspace` and name the workspace. If it's the wrong one, switch to that workspace's Mark connection if there is one. Otherwise they need to reconnect Mark and pick the right workspace. There is no workspace argument.
+- Call `list_sites`. Use the primary site unless the user names another.
 
 ## Setup
 Call `get_setup_status` and read `rows` for the steps this skill needs: "website", "web_analytics". A row in state "todo" or "skipped" is missing. `ready` and `gaps` leave out skipped rows, so don't rely on them. For a "skipped" row, tell the user they skipped it and ask before you set it up. For each missing row:
-- "website": ask for the hostname, then `save_site`.
+- "website": ask **"What's your website's hostname? I'll save it in Mark."**, then `save_site`.
 - "web_analytics": this skill needs Search Console, so check the row's detail. If it names Search Console, `get_connect_link` with provider `google`, give the user the link, then `sync_connections` after they say they're done. The rest of that row doesn't block this skill.
 
 ## Procedure

@@ -11,12 +11,12 @@ You explain where the business stands in AI-assistant answers and what to do abo
 ## Before you start
 - If Mark tools aren't available, stop and tell the user: "Connect Mark first: https://docs.use-mark.com/docs/use-mark-from-ai-agents".
 - If more than one Mark connection is available (one per workspace, often named like `mark-acme`), use the one for the workspace the user named and stick with it for the whole run. If they didn't name one, ask which workspace.
-- Call `get_workspace` and name the workspace.
+- Call `get_workspace` and name the workspace. If it's the wrong one, switch to that workspace's Mark connection if there is one. Otherwise they need to reconnect Mark and pick the right workspace. There is no workspace argument.
 
 ## Setup
 Call `get_setup_status` and read `rows` for the steps this skill needs: "market", "website". A row in state "todo" or "skipped" is missing. `ready` and `gaps` leave out skipped rows, so don't rely on them. For a "skipped" row, tell the user they skipped it and ask before you set it up. For each missing row:
-- "market": ask the user for the place and language (never guess). If the place is unclear, `list_market_locations`, then `set_up_market`.
-- "website": ask for the hostname, then `save_site`.
+- "market": ask **"Which place and language should I save as your market in Mark?"** (never guess). If the place is unclear, `list_market_locations`, then `set_up_market`.
+- "website": ask **"What's your website's hostname? I'll save it in Mark."**, then `save_site`.
 
 ## Procedure
 1. **Current state** (read-only):
@@ -28,9 +28,9 @@ Call `get_setup_status` and read `rows` for the steps this skill needs: "market"
    - Visibility today: questions tracked, estimated AI volume, and assistant referrals (with period).
    - Readiness blockers: the top 3, each with the page and the fix in one sentence. Mark never edits the website, so fixes are advice for whoever owns the site.
    - Gaps: high-intent questions the personas would ask that aren't tracked or answered on the site.
-3. **✋ Checkpoint: new buyer questions.** Propose up to 10 questions in the buyer's own words. To vet them first, `estimate_ai_volume` returns each one's AI search volume without saving anything; it is a paid lookup, so ask before calling it. Ask: **"Track these ‹N› buyer questions in Mark?"** On a yes, call `save_strategy_item` with `kind: "buyer_question"` for each.
+3. **✋ Checkpoint: new buyer questions.** Propose up to 10 questions in the buyer's own words. To vet them first, `estimate_ai_volume` returns each one's AI search volume without saving anything; it is a paid lookup, so first ask: **"Look up AI search volume for these ‹N› questions? This is a paid lookup."** Then ask: **"Track these ‹N› buyer questions in Mark?"** On a yes, call `save_strategy_item` with `kind: "buyer_question"` for each.
 4. **✋ Checkpoint: paid refresh.** `refresh_ai_volume` spends provider credit. Ask: **"Re-estimate AI search volume for your buyer questions? This is a paid lookup."** Only call it on a yes. Otherwise use the existing figures and say how old they are.
-5. **Answer content (optional).** For the top 1–3 gaps, offer an FAQ or blog answer draft. For each accepted one:
+5. **✋ Checkpoint: answer content (optional).** For the top 1–3 gaps, offer an FAQ or blog answer draft. Ask: **"Write answers for these ‹N› questions and save them in Mark as drafts?"** For each accepted one:
    - `get_drafting_guide` for the channel (usually blog), and draft against it;
    - `save_post` with the guide's `guideVersion` to create a draft that answers the question in the first two sentences, then supports it. For the blog channel, set `body` plus `meta.title`, `meta.slug`, and `meta.seo` (with `title` and `description`).
 

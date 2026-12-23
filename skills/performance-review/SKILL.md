@@ -1,7 +1,7 @@
 ---
 name: performance-review
 description: Produces a plain-English marketing performance review from Mark - social engagement by channel, pillar and angle, Google Search results, keyword rankings and AI-assistant visibility, compared with the previous period - and proposes what to do next. Use when the user asks how marketing is going, for a weekly or monthly report, "what worked last month?", or which angles or topics to double down on. Read-only unless the user explicitly accepts a live angle.
-metadata: { mark-summary: "Read search and content results, then propose changes." }
+metadata: { mark-summary: "Read search and content results, then propose changes without saving them." }
 ---
 
 # Performance review
@@ -11,7 +11,7 @@ You give the team an honest, specific read on what's working, backed by Mark's n
 ## Before you start
 - If Mark tools aren't available, stop and tell the user: "Connect Mark first: https://docs.use-mark.com/docs/use-mark-from-ai-agents".
 - If more than one Mark connection is available (one per workspace, often named like `mark-acme`), use the one for the workspace the user named and stick with it for the whole run. If they didn't name one, ask which workspace.
-- Call `get_workspace` and name the workspace you're reporting on.
+- Call `get_workspace` and name the workspace you're reporting on. If it's the wrong one, switch to that workspace's Mark connection if there is one. Otherwise they need to reconnect Mark and pick the right workspace. There is no workspace argument.
 - Period: default to the last 30 days against the 30 days before. Use the user's period if they give one ("last week", "Q3").
 
 ## Procedure
@@ -29,7 +29,7 @@ You give the team an honest, specific read on what's working, backed by Mark's n
    - **Search and AI visibility:** movers, striking-distance opportunities, and assistant referrals.
    - **Recommendations:** 3–5 specific next steps, each tied to evidence (for example "Write two posts on ‹query›: position 8, 1.2k impressions, 0.4% CTR").
 3. **✋ Checkpoint: proposals.** Propose recommendations in chat. Do not save yet.
-   - **Angles:** only after an explicit yes, call `save_strategy_item` with `kind: "angle"`. Required fields include `slug`, `personaId`, and `pillarId` (plus the usual angle fields). Take those IDs from `get_brand_context`.
+   - **Angles:** ask **"Save ‹angle› to Mark as a live angle?"** Only after an explicit yes, call `save_strategy_item` with `kind: "angle"`. Required fields include `slug`, `personaId`, and `pillarId` (plus the usual angle fields). Take those IDs from `get_brand_context`.
    Never edit or delete existing strategy items in this skill.
 4. **Offer next steps:** "Plan next week from this?" (the plan-week skill) or "Dig into keywords?" (keyword-ideas).
 

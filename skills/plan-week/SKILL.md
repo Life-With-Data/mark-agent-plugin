@@ -16,9 +16,9 @@ You turn Mark's strategy (pillars, angles, personas), the open calendar slots, a
 
 ## Setup
 Call `get_setup_status` and read `rows` for the steps this skill needs: "market", "social", "posting_times". A row in state "todo" or "skipped" is missing. `ready` and `gaps` leave out skipped rows, so don't rely on them. For a "skipped" row, tell the user they skipped it and ask before you set it up. For each missing row:
-- "market": ask the user for the place and language (never guess). If the place is unclear, `list_market_locations`, then `set_up_market`.
+- "market": ask **"Which place and language should I save as your market in Mark?"** (never guess). If the place is unclear, `list_market_locations`, then `set_up_market`.
 - "social": `get_connect_link` with provider `zernio` (or the channel), give the user the link (connecting stays in the Mark app), then `sync_connections` after they say they're done.
-- "posting_times": ask which weekdays and how many posts each day, then `update_posting_slots`. If they name a time, set it as the channel's posting time with `update_channel_settings`.
+- "posting_times": ask **"Which weekdays, and how many posts each day? I'll save them in Mark as your posting times."**, then `update_posting_slots`. If they name a time, set it as the channel's posting time with `update_channel_settings`.
 
 ## Procedure
 1. **Gather context** (read-only):
@@ -42,7 +42,7 @@ Call `get_setup_status` and read `rows` for the steps this skill needs: "market"
 - Use Mark's words for state: draft, in review, approved, scheduled, published, changes requested.
 
 ## When things go wrong
-- **No open slots:** offer to plan into specific days the user names. To change recurring slots, ask first, then `update_posting_slots`.
+- **No open slots:** offer to plan into specific days the user names. To change recurring slots, ask **"Change your posting times in Mark to ‹days and counts›?"**, then `update_posting_slots`.
 - **No performance data yet** (new workspace): plan from pillars and angles only, and say so.
 - **A channel is disconnected** (`list_channels` shows `connected: false`): skip it, call `get_connect_link` with that channel, give the user the link, then call `sync_connections` and `list_channels` to confirm after they say they're done. `list_connections` shows integrations, not individual social accounts.
 - **A post is locked or already published:** report the error text and move on. Never work around it.
