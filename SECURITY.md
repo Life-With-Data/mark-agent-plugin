@@ -15,5 +15,5 @@ We aim to acknowledge reports within 2 business days.
 ## How the plugin handles data
 - The plugin contains no code that runs on your machine and no secrets. It points your AI client at Mark's MCP server and adds skill instructions.
 - Authentication is standard OAuth in your AI client. Mark never sees your AI client's credentials, and your client never sees your Mark password.
-- Privacy policy: **https://www.lifewithdata.org/privacy**
-- Terms: **https://www.lifewithdata.org/terms**
+- Privacy policy: **https://www.use-mark.com/legal/privacy**
+- Terms: **https://www.use-mark.com/legal/terms**
