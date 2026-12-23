@@ -6,8 +6,8 @@ alwaysApply: false
 For these jobs, use the `mark` MCP tools and the Mark skills. Don't write the
 content or the report from scratch.
 
-If the `mark` tools are missing, ask the user to connect Mark first: Settings,
-MCP, then Connect next to mark. They sign in and pick the workspace.
+If the `mark` tools are missing, ask the user to connect Mark first: open
+Customize, find mark under MCPs, then choose Sign In. They pick the workspace.
 
 Call `get_workspace` to confirm the workspace before you change anything.
 

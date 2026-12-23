@@ -79,9 +79,13 @@ OpenAI needs a new semver on every upload. Build from a version that has never b
 - [ ] **xAI / Grok connectors:** custom connectors work today; check for a public directory.
 - [ ] **Muse platform** (muse.ai/platform, "Existing MCP", OAuth with PKCE): Muse's MCP support is not documented officially. Verify before submitting.
 - [ ] **Agent Plugins registries** (VS Code/Copilot, Codex, Kiro, Hermes, Grok Bot): the root `plugin.json` is schema-valid, and so is `mcp.json` apart from its OpenAI `extensions` block (CI checks both). A registry that validates strictly may reject that block. Submit where a registry exists.
+- [ ] **Gemini CLI gallery** (geminicli.com/extensions): `gemini-extension.json` is at the root and passes `gemini extensions validate` (CI). Listing needs the GitHub topic `gemini-cli-extension` on this repo; the gallery crawls daily. **Anthony's OK required** to add the topic.
+- [ ] **GitHub Copilot CLI and VS Code** (`github/awesome-copilot`, the default marketplace): filed through its external-plugin issue form with a release tag and its full commit SHA. This repo has no tags yet.
+- [ ] **Kiro powers** (kiro.dev/powers/submit) and **Antigravity** (partner intake form): both read the root `plugin.json`. Run `agy plugin validate .` before the Antigravity form.
+- [ ] **Qwen Code:** installs the skills from the root `plugin.json` but skips the MCP server, because Agent Plugins 1.0.0 does not allow the `extensions` block on a server. Schema 1.1.0 allows it; Codex and VS Code accept only 1.0.0 today, so the schema stays at 1.0.0.
 - [ ] **Skills directories** (`npx skills` / skills.sh): works from GitHub without a listing.
 
 ## Release process
-1. Bump `version` in all five manifests: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (plugin entry and metadata), `plugin.json`, `.cursor-plugin/plugin.json` and `.cursor-plugin/marketplace.json` (plugin entry). Mark's sync job does this after each production deploy.
+1. Bump `version` in all six manifests: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (plugin entry and metadata), `plugin.json`, `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` (plugin entry) and `gemini-extension.json`. Mark's sync job does this after each production deploy.
 2. Update `tools.json` if the server's tools changed. `node scripts/check-skills.mjs` must pass.
 3. Tag `vX.Y.Z` and write short release notes.

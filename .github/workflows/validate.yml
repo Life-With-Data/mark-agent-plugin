@@ -27,6 +27,8 @@ jobs:
         run: claude plugin validate --strict .claude-plugin/plugin.json
       - name: claude plugin validate --strict (skills)
         run: claude plugin validate --strict skills
+      - name: gemini extensions validate (no login needed)
+        run: npx --yes @google/gemini-cli@latest extensions validate .
       - name: Directory hygiene (no .DS_Store, secrets or large/binary files)
         run: |
           set -euo pipefail
