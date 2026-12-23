@@ -52,7 +52,11 @@ Portal: cursor.com/marketplace/publish (open-source repo, manual review; updates
 ## 4. OpenAI plugin directory (ChatGPT and Codex)
 Portal: OpenAI Platform, Plugins (ZIP upload, automated checks, domain verification, review, then the owner publishes). Docs: [submission](https://developers.openai.com/plugins/deploy/submission), [submission errors](https://developers.openai.com/plugins/deploy/submission-errors), [auth](https://developers.openai.com/plugins/build/auth), [guidelines](https://developers.openai.com/plugins/plugin-guidelines). Tracked in MRK-1061.
 
-**What the package is.** The root Agent Plugins `plugin.json` with OpenAI's listing, review and publication fields under `extensions.com.openai`, root `mcp.json` (the same `https://app.use-mark.com/mcp`), `skills/` and `assets/logo.svg`. With `extensions.com.openai` present, OpenAI ignores `.codex-plugin/`, and the portal generates the Codex files, so one listing covers ChatGPT and Codex. There is no `.codex-plugin/`, no `apps`, no hooks, no screenshots (Mark has no custom UI) and no `auth` block in `mcp.json`: ChatGPT finds Clerk through the server's protected-resource metadata and registers itself through DCR or CIMD. `extensions.com.openai.onboardingSkill` is `./skills/get-started/SKILL.md`. ChatGPT runs that skill when the user runs setup. It is a hand edit; the sync job never writes it, and only bumps `version` in the root manifest.
+**What the package is.** The root Agent Plugins `plugin.json` with OpenAI's listing, review and publication fields under `extensions.com.openai`, root `mcp.json` (the same `https://app.use-mark.com/mcp`), `skills/` and `assets/logo.svg`. With `extensions.com.openai` present, OpenAI ignores `.codex-plugin/`, and the portal generates the Codex files, so one listing covers ChatGPT and Codex. There is no `.codex-plugin/`, no `apps`, no hooks and no screenshots (Mark has no custom UI).
+
+**Sign-in settings.** `mcp.json` declares `mcpServers.mark.extensions["com.openai"].auth`: `type` `oauth`, Clerk's `authorizationUrl` and `tokenUrl`, and `client.mode` `cimd` (Client ID Metadata Document, the mode ChatGPT picked in the 2026-12-11 connect test). OpenAI requires the block for a new public listing with a remote MCP server, even though Clerk publishes discovery metadata. Without it, the upload fails with `mcp_auth_incomplete`. In CIMD mode, `client` holds only `mode`. `check-skills.mjs` fails if the block is missing or differs from these values. CI removes `extensions` from each server before the Agent Plugins schema check, because that schema (1.0.0) doesn't allow it.
+
+**Setup skill.** `extensions.com.openai.onboardingSkill` is `./skills/get-started/SKILL.md`. ChatGPT runs that skill when the user runs setup. It is a hand edit; the sync job never writes it, and only bumps `version` in the root manifest.
 
 **Build the ZIP** from the repo root. It holds only `plugin.json`, `mcp.json`, `skills/` and `assets/`, with no hidden files:
 ```bash
@@ -74,7 +78,7 @@ OpenAI needs a new semver on every upload. Build from a version the sync job has
 ## 5. Other directories (later)
 - [ ] **xAI / Grok connectors:** custom connectors work today; check for a public directory.
 - [ ] **Muse platform** (muse.ai/platform, "Existing MCP", OAuth with PKCE): Muse's MCP support is not documented officially. Verify before submitting.
-- [ ] **Agent Plugins registries** (VS Code/Copilot, Codex, Kiro, Hermes, Grok Bot): the root `plugin.json` and `mcp.json` are schema-valid (CI checks this). Submit where a registry exists.
+- [ ] **Agent Plugins registries** (VS Code/Copilot, Codex, Kiro, Hermes, Grok Bot): the root `plugin.json` is schema-valid, and so is `mcp.json` apart from its OpenAI `extensions` block (CI checks both). A registry that validates strictly may reject that block. Submit where a registry exists.
 - [ ] **Skills directories** (`npx skills` / skills.sh): works from GitHub without a listing.
 
 ## Release process

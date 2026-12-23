@@ -41,4 +41,7 @@ jobs:
           curl -fsSL https://agent-plugins.org/schemas/1.0.0/plugin.schema.json -o "$RUNNER_TEMP/plugin.schema.json"
           curl -fsSL https://agent-plugins.org/schemas/1.0.0/mcp.schema.json -o "$RUNNER_TEMP/mcp.schema.json"
           npx --yes ajv-cli@5 validate --spec=draft2020 -s "$RUNNER_TEMP/plugin.schema.json" -d plugin.json
-          npx --yes ajv-cli@5 validate --spec=draft2020 -s "$RUNNER_TEMP/mcp.schema.json" -d mcp.json
+          # The 1.0.0 schema allows no extra keys on a server, but OpenAI requires extensions["com.openai"].auth there.
+          # Validate the rest of mcp.json without extensions; check-skills.mjs checks the auth block.
+          jq 'del(.mcpServers[].extensions)' mcp.json > "$RUNNER_TEMP/mcp.json"
+          npx --yes ajv-cli@5 validate --spec=draft2020 -s "$RUNNER_TEMP/mcp.schema.json" -d "$RUNNER_TEMP/mcp.json"
