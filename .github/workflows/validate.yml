@@ -43,7 +43,11 @@ jobs:
           curl -fsSL https://agent-plugins.org/schemas/1.0.0/plugin.schema.json -o "$RUNNER_TEMP/plugin.schema.json"
           curl -fsSL https://agent-plugins.org/schemas/1.0.0/mcp.schema.json -o "$RUNNER_TEMP/mcp.schema.json"
           npx --yes ajv-cli@5 validate --spec=draft2020 -s "$RUNNER_TEMP/plugin.schema.json" -d plugin.json
-          # The 1.0.0 schema allows no extra keys on a server, but OpenAI requires extensions["com.openai"].auth there.
-          # Validate the rest of mcp.json without extensions; check-skills.mjs checks the auth block.
-          jq 'del(.mcpServers[].extensions)' mcp.json > "$RUNNER_TEMP/mcp.json"
-          npx --yes ajv-cli@5 validate --spec=draft2020 -s "$RUNNER_TEMP/mcp.schema.json" -d "$RUNNER_TEMP/mcp.json"
+          npx --yes ajv-cli@5 validate --spec=draft2020 -s "$RUNNER_TEMP/mcp.schema.json" -d mcp.json
+      - name: OpenAI ZIP builds with the sign-in block
+        run: |
+          set -euo pipefail
+          node scripts/build-openai-zip.mjs
+          zip=$(ls mark-*.zip)
+          unzip -p "$zip" mcp.json | jq -e '.mcpServers.mark.extensions["com.openai"].auth == {type: "oauth", authorizationUrl: "https://clerk.use-mark.com/oauth/authorize", tokenUrl: "https://clerk.use-mark.com/oauth/token", client: {mode: "cimd"}}'
+          if unzip -Z1 "$zip" | grep -E '(^|/)\.'; then echo "::error::hidden file in the ZIP"; exit 1; fi

@@ -3,17 +3,7 @@
   "mcpServers": {
     "mark": {
       "type": "streamable-http",
-      "url": "https://app.use-mark.com/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "https://clerk.use-mark.com/oauth/authorize",
-            "tokenUrl": "https://clerk.use-mark.com/oauth/token",
-            "client": { "mode": "cimd" }
-          }
-        }
-      }
+      "url": "https://app.use-mark.com/mcp"
     }
   }
 }
