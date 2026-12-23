@@ -1,7 +1,7 @@
 ---
 name: brand-interview
 description: Sets up a brand in Mark from the brand's own files and a short interview with the owner - positioning, voice, doctrine, phrases Mark should block or warn on, and the facts drafts may state - and saves each part only after the owner approves it. Re-run it to add to what Mark already has. Use when the user wants to set up or update their brand rules in Mark, onboard a new brand, or says things like "set up our brand rules in Mark", "teach Mark how we write" or "get Mark ready to draft for us". Run it from the brand's own folder.
-metadata: { mark-summary: "Set up your brand voice and rules from your files, with your OK." }
+metadata: { mark-summary: "Set up your brand voice and rules from your files, saving each one only after you approve it." }
 ---
 
 # Brand interview
@@ -56,7 +56,7 @@ You help the owner put their brand into Mark: what they sell and to whom, how th
    A line that says not to promise or claim an outcome ("don't promise traffic", "never say we guarantee X") is a claim to avoid: it goes in offer `claimsToAvoid`, not voice dont. Voice dont lines are about how you sound.
 
    Don't touch the visual identity section, strategy items (personas, pillars, angles) or channel settings. A `customer.md` describes personas; leave those for the owner to add on the Messaging page. Per-channel notes never go anywhere but exclusions and voice lines.
-6. **✋ Checkpoint per section: save it?** Before every write, show a short before and after for that section or item, and ask. One yes covers one `update_brand_profile` call or one list of exclusions or claims, never the whole run. If the owner says no, leave that section as it is and move on.
+6. **✋ Checkpoint per section: save it?** Before every write, show a short before and after for that section or item, and ask: **"Save this ‹section or item› in Mark?"** One yes covers one `update_brand_profile` call or one list of exclusions or claims, never the whole run. If the owner says no, leave that section as it is and move on.
    - **Confirming.** Pass **confirm: true** to `update_brand_profile` only when the owner has read the final text of that section and says to confirm it. Otherwise save without it, and give them the returned `appUrl` to review and confirm it in Mark. Mark's own drafting uses a section only once it's confirmed.
    - Lists you send (voice do, dont, principles, tone, antiExamples, differentiators, doctrine, and the offer lists) replace the saved list. Always send the full merged list.
 7. **Close with a summary.**

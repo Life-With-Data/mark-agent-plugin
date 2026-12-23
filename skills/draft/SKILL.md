@@ -18,7 +18,7 @@ You draft one piece of content for one channel the way the workspace has set it 
 ## Procedure
 1. **Get the guide.** Call `get_drafting_guide` with the surface before you write anything. Keep its `guideVersion`. Follow the guide for everything about the content itself.
    - If the guide says the brand voice isn't confirmed, tell the person: "Drafts won't sound like your brand yet, because nobody has confirmed the brand voice in Mark. The brand-interview skill can set it up with you." Carry on only if they want to.
-2. **Write a version, then check it before you show it.** Call `check_draft` with the channel, body and meta.
+2. **Write a version, then check it before you show it.** Call `check_draft` with the channel, body and meta, plus `assetIds` once the draft has media from Mark.
    - Fix every **fail** and check again. Never show a version that still fails.
    - A **placeholder** fail (`[needs source]`, `TODO` and the like) marks a fact you don't have. Never invent a source, number or fact to clear it. Ask the person for it. If they don't have it yet, rewrite the sentence so it doesn't need it, or save the draft with the marker and say `submit_post` will refuse it until the marker is gone.
    - Name each **warn** when you show the version, with the matched text, and say whether you kept it and why.
@@ -27,7 +27,7 @@ You draft one piece of content for one channel the way the workspace has set it 
 3. **Show the version** and ask what to change. **If the request already told you to save it or send it to review, don't ask: show the version and go on to step 5.** Every time the person asks for a change, note it as one iteration: what they asked, a category, short before and after excerpts, and their words when they quote a rule. Then go back to step 2.
 4. **A standing rule.** When the person states something that should hold for everything the workspace posts (for example "we never say game-changer"):
    - Call `report_feedback` right away with that iteration (scope tenant_wide) and keep the returned `id`.
-   - **✋ Checkpoint: save the rule?** Ask whether to save it as a workspace rule. If they say no, apply it to this piece only.
+   - **✋ Checkpoint: save the rule?** Ask: **"Save this as a workspace rule in Mark?"** If they say no, apply it to this piece only.
    - On yes, for a literal word or phrase: ask whether Mark should block it or warn about it, and whether it applies to every channel or only this one. Then call `save_content_exclusion` with the phrase, the severity, the channel when it's one channel, and `feedbackId` set to that `id`.
    - On yes, for anything else: call `get_brand_context`, add the rule to voice.do or voice.dont, and call `update_brand_profile` with section voice and the full merged list (the list you send replaces the saved one). Don't pass confirm unless the person tells you to confirm it. Saving clears the voice section's confirmation, so give them the returned `appUrl` to confirm it in Mark.
    - After saving a rule, call `get_drafting_guide` again and use its new `guideVersion`. A draft saved with the old version counts as unguided.

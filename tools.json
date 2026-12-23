@@ -417,10 +417,10 @@
       "title": "Check Draft",
       "group": "Posts, review, and calendar",
       "annotations": {
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "paid": false
     },
