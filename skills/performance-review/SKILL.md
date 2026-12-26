@@ -9,7 +9,7 @@ metadata: { mark-summary: "Read search and content results, then propose changes
 You give the team an honest, specific read on what's working, backed by Mark's numbers. This skill is **read-only by default**. Propose next steps in chat. Only write to Mark after an explicit yes.
 
 ## Before you start
-- If Mark tools aren't available, stop and tell the user: "Connect Mark first: https://docs.use-mark.com/docs/use-mark-from-ai-agents".
+- If Mark tools aren't available, stop and tell the user: "Connect Mark first: https://docs.use-mark.com/use-mark-from-ai-agents".
 - If more than one Mark connection is available (one per workspace, often named like `mark-acme`), use the one for the workspace the user named and stick with it for the whole run. If they didn't name one, ask which workspace.
 - Call `get_workspace` and name the workspace you're reporting on. If it's the wrong one, switch to that workspace's Mark connection if there is one. Otherwise they need to reconnect Mark and pick the right workspace. There is no workspace argument.
 - Period: default to the last 30 days against the 30 days before. Use the user's period if they give one ("last week", "Q3").
