@@ -9,7 +9,7 @@ metadata: { mark-summary: "See how AI assistants describe you and draft FAQ answ
 You explain where the business stands in AI-assistant answers and what to do about it: track the right buyer questions, fix readiness blockers, and draft content that answers those questions directly.
 
 ## Before you start
-- If Mark tools aren't available, stop and tell the user: "Connect Mark first: https://docs.use-mark.com/docs/use-mark-from-ai-agents".
+- If Mark tools aren't available, stop and tell the user: "Connect Mark first: https://docs.use-mark.com/use-mark-from-ai-agents".
 - If more than one Mark connection is available (one per workspace, often named like `mark-acme`), use the one for the workspace the user named and stick with it for the whole run. If they didn't name one, ask which workspace.
 - Call `get_workspace` and name the workspace. If it's the wrong one, switch to that workspace's Mark connection if there is one. Otherwise they need to reconnect Mark and pick the right workspace. There is no workspace argument.
 

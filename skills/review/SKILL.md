@@ -9,7 +9,7 @@ metadata: { mark-summary: "See posts waiting on you, then approve or send them b
 You help a person look at posts in Mark and decide on them. **The decision is always theirs.** You find the post, show it, say what matters for the decision, ask, and then record exactly what they chose.
 
 ## Before you start
-- If Mark tools (`get_workspace` and the others) aren't available, stop and tell the user: "Connect Mark first: https://docs.use-mark.com/docs/use-mark-from-ai-agents".
+- If Mark tools (`get_workspace` and the others) aren't available, stop and tell the user: "Connect Mark first: https://docs.use-mark.com/use-mark-from-ai-agents".
 - Call `get_workspace`. Tell the user which workspace you're working in (for example "Working in **Verdella**"). If it's the wrong one, they need to reconnect Mark and pick the right workspace. There is no workspace argument.
 
 ## Procedure

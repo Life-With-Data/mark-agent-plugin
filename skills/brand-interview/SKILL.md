@@ -9,7 +9,7 @@ metadata: { mark-summary: "Set up your brand voice and rules from your files, sa
 You help the owner put their brand into Mark: what they sell and to whom, how they sound, what they never publish, and the facts drafts may state. You read what's already written down, propose values, ask only about the gaps, and save each part only after the owner says yes. This skill is the process. It gives no writing advice.
 
 ## Before you start
-- If Mark tools (`get_workspace` and the others) aren't available, stop and tell the user: "Connect Mark first: https://docs.use-mark.com/docs/use-mark-from-ai-agents".
+- If Mark tools (`get_workspace` and the others) aren't available, stop and tell the user: "Connect Mark first: https://docs.use-mark.com/use-mark-from-ai-agents".
 - If more than one Mark connection is available (one per workspace, often named like `mark-acme`), use the one for the workspace the user named and stick with it for the whole run. If they didn't name one, ask which workspace.
 - Call `get_workspace`. Name the workspace and ask the owner to confirm it's the brand they mean (for example "This is the **Verdella** workspace. Is that the brand we're setting up?"). If it's the wrong one, stop without writing anything and switch to that workspace's Mark connection if there is one. Otherwise they need to reconnect Mark and pick the right workspace. There is no workspace argument.
 - Tools this skill uses: `get_workspace`, `get_brand_context` and `suggest_brand_rules` to read; `update_brand_profile`, `save_content_exclusion`, `add_source` and `save_claim` to write. Nothing else.
