@@ -23,15 +23,16 @@ Every skill stops at explicit checkpoints before it creates, sends, spends credi
 115 tools on the live server (`tools.json`), in these groups:
 
 - Workspace and brand
-- Strategy and brand
-- Content: posts, review, calendar
+- Claims and sources
+- Posts, review, and calendar
 - Assets
 - Performance
 - Keywords and competitors
 - Websites and site health
 - AI visibility
 - Connections
-- Connections and setup
+
+Each tool, with read-only and write marked: **[Tool reference](https://docs.use-mark.com/tool-reference)**.
 
 ## Install
 
@@ -155,6 +156,14 @@ The skills need the Mark MCP connection above to do anything.
 - **Consequential tools are marked.** Approving a post (approved posts publish at their scheduled time), deleting and paid lookups are annotated as destructive or open-world, so your client asks before running them. Approvals must name the exact revision the agent read. If the post changed since, Mark refuses.
 - **Everything is attributed.** Actions show in Mark's review history as yours, "via ‹agent›".
 - **Skills add checkpoints.** They ask before drafting, sending to review, spending credit or approving.
+
+## What the plugin runs, reads and sends
+
+- **Runs:** nothing on your machine by itself. The plugin has no hooks, scripts or local server. The `scripts/` folder is for this repo's checks and never loads in your agent.
+- **Connects to:** `https://app.use-mark.com/mcp`, and nothing else. Your agent sends Mark what each tool call contains, such as a draft post, a search or a brand rule.
+- **Reads locally:** only the **brand-interview** skill reads files on your machine, in the folder you run it from: `AGENTS.md`, `CLAUDE.md`, `README.md`, the markdown in `context/`, markdown about positioning, brand, voice or style in `docs/`, and any other file you name. It never reads `.env` files, and it shows you each value and asks before it saves one to Mark.
+- **Uploads:** when you ask to add an image, video or PDF from your machine, the agent sends that one file with `curl` to a signed address Mark gives it, in Mark's private file storage on Vercel. The address works for one hour.
+- **Stores:** nothing on your machine. Mark keeps workspace data under its [privacy policy](https://www.use-mark.com/legal/privacy).
 
 ## Repository layout
 
