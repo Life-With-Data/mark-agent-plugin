@@ -28,7 +28,7 @@ Claude acts as you, with the permissions you have in that workspace. Every chang
 - **Runs:** nothing on your machine by itself. The plugin has no hooks, scripts or local server.
 - **Connects to:** `https://app.use-mark.com/mcp`. Claude sends Mark what each tool call contains, such as a draft post, a search or a brand rule.
 - **Reads locally:** only the **brand-interview** skill reads files on your machine, in the folder you run it from: `AGENTS.md`, `CLAUDE.md`, `README.md`, the markdown in `context/`, markdown about positioning, brand, voice or style in `docs/`, and any other file you name. It shows you each value and asks before it saves one to Mark.
-- **Uploads:** when you ask to add an image, video or PDF from your machine, Claude uploads that one file with `curl` to a signed address Mark gives it, in Mark's private file storage on Vercel. The address works for one hour.
+- **Uploads:** when you ask to add an image, video or PDF from your machine, Claude uploads that one file to a signed address Mark gives it, in Mark's private file storage on Vercel. The address works for one hour.
 - **Stores:** nothing on your machine. Mark keeps workspace data under its [privacy policy](https://www.use-mark.com/legal/privacy).
 
 ## Help

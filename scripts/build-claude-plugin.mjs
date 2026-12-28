@@ -72,7 +72,7 @@ for (const f of onDisk) {
   bytes += Buffer.byteLength(text);
   if (f !== "LICENSE" && ![".md", ".json", ".svg"].includes(extname(f))) errors.push(`${f}: only .md, .json and .svg files are allowed here`);
   if (text.startsWith("#!")) errors.push(`${f}: must not start with #!`);
-  if (/\b(npx|bunx|uvx|pipx)\s|\b(curl|wget)\b[^\n]*\|\s*(ba|z)?sh\b/.test(text)) errors.push(`${f}: has a download-and-run command`);
+  if (/\b(curl|wget|npx|bunx|uvx|pipx)\b/.test(text)) errors.push(`${f}: names a download or run command, such as curl or npx`);
   const front = f.endsWith("SKILL.md") ? text.match(/^---\n([\s\S]*?)\n---\n/)?.[1] : undefined;
   if (front && front.split("\n").some((l) => !/^[a-z-]+: ([\w-]+|"(?:[^"\\]|\\.)*")$/.test(l))) errors.push(`${f}: front matter must be plain "key: value" lines`);
 }
