@@ -19,6 +19,8 @@ jobs:
           node-version: 22
       - name: Skills, tool names and manifests
         run: node scripts/check-skills.mjs
+      - name: plugins/mark matches the root and holds only files Claude's directory accepts
+        run: node scripts/build-claude-plugin.mjs --check
       - name: Install Claude Code CLI (validator only; no login needed)
         run: npm install --global @anthropic-ai/claude-code@2
       - name: claude plugin validate --strict (marketplace)
@@ -27,6 +29,8 @@ jobs:
         run: claude plugin validate --strict .claude-plugin/plugin.json
       - name: claude plugin validate --strict (skills)
         run: claude plugin validate --strict skills
+      - name: claude plugin validate --strict (plugins/mark)
+        run: claude plugin validate --strict plugins/mark
       - name: gemini extensions validate (no login needed)
         run: npx --yes @google/gemini-cli@latest extensions validate .
       - name: Directory hygiene (no .DS_Store, secrets or large/binary files)

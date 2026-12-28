@@ -181,6 +181,9 @@ skills/<name>/SKILL.md           The skills (Agent Skills format), synced from M
 rules/mark.mdc                   Cursor rule: when to use Mark (agent-requested)
 assets/logo.svg                  Plugin logo
 tools.json                       Lockfile of 115 Mark MCP tool names, titles and annotations
+plugins/mark/                    Copy of the plugin for Claude's directory: only the files Claude reads.
+                                 Built from the files above; its README.md is written by hand
+scripts/build-claude-plugin.mjs  Rebuilds plugins/mark, or checks it with --check (run in CI)
 scripts/check-skills.mjs         Checks skills, tool references and manifests (run in CI)
 scripts/build-openai-zip.mjs     Builds the OpenAI upload ZIP and adds OpenAI's sign-in block to its mcp.json
 ```
@@ -189,11 +192,13 @@ scripts/build-openai-zip.mjs     Builds the OpenAI upload ZIP and adds OpenAI's 
 
 ```bash
 node scripts/check-skills.mjs                       # skills + tool names + manifests
+node scripts/build-claude-plugin.mjs                # rebuild plugins/mark after changing a skill or manifest
 npx @anthropic-ai/claude-code plugin validate --strict .claude-plugin/marketplace.json
 npx @anthropic-ai/claude-code plugin validate --strict .claude-plugin/plugin.json
 npx @anthropic-ai/claude-code plugin validate --strict skills
+npx @anthropic-ai/claude-code plugin validate --strict plugins/mark
 ```
-Mark's CI opens a pull request here after each production deploy that syncs `skills/` and `tools.json` and bumps `version` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `plugin.json`, `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` and `gemini-extension.json` together. CI fails if a skill, rule or OpenAI review case references a tool that doesn't exist, a manifest's version drifts, a listing image is missing, or a manifest carries secrets or server headers.
+Mark's CI opens a pull request here after each production deploy that syncs `skills/` and `tools.json` and bumps `version` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `plugin.json`, `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` and `gemini-extension.json` together, then rebuilds `plugins/mark`. CI fails if `plugins/mark` is out of date, a skill, rule or OpenAI review case references a tool that doesn't exist, a manifest's version drifts, a listing image is missing, or a manifest carries secrets or server headers.
 
 ## Support and privacy
 
