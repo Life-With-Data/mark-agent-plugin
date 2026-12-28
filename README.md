@@ -181,7 +181,7 @@ skills/<name>/SKILL.md           The skills (Agent Skills format), synced from M
 rules/mark.mdc                   Cursor rule: when to use Mark (agent-requested)
 assets/logo.svg                  Plugin logo
 tools.json                       Lockfile of 115 Mark MCP tool names, titles and annotations
-plugins/mark/                    Copy of the plugin for Claude's directory: only the files Claude reads.
+plugins/mark/                    Copy of the plugin for Claude's directory, named use-mark: only the files Claude reads.
                                  Built from the files above; its README.md is written by hand
 scripts/build-claude-plugin.mjs  Rebuilds plugins/mark, or checks it with --check (run in CI)
 scripts/check-skills.mjs         Checks skills, tool references and manifests (run in CI)

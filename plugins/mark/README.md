@@ -2,7 +2,7 @@
 
 Mark connects Claude to your [Mark](https://www.use-mark.com) workspace. Mark helps owners and operators of small businesses run content and social media, and a person reviews and approves each piece before it publishes.
 
-This plugin adds Mark's MCP server and ten skills. You need a Mark account to use it.
+This plugin, `use-mark`, adds Mark's MCP server and ten skills. You need a Mark account to use it.
 
 ## What you can ask for
 
@@ -12,6 +12,8 @@ This plugin adds Mark's MCP server and ten skills. You need a Mark account to us
 - **AI visibility:** whether ChatGPT, Gemini, Claude and Perplexity name your business when buyers ask questions.
 - **Keywords:** find topics worth writing about and save the shortlist.
 - **Brand setup:** put your positioning, voice and rules into Mark from your own files.
+
+In Claude Code each skill is also a command, such as `/use-mark:plan-week` or `/use-mark:review`.
 
 Start with "Show me what's left to set up in Mark" or "What's waiting for my review?"
 

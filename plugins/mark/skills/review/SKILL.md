@@ -28,7 +28,7 @@ You help a person look at posts in Mark and decide on them. **The decision is al
    - A remark that isn't a decision ("tell Sam the hook is great"): `comment_on_post`. It doesn't change the post.
    - If Mark says the post changed since you read it, call `get_post` again, show what changed, and ask again.
    - If Mark refuses because the channel is admins only, say so. Don't retry.
-5. **Finish** with a table: post, decision, the status Mark reports, link. For a post sent back, the next step is a revision: `/mark:draft` can rewrite it.
+5. **Finish** with a table: post, decision, the status Mark reports, link. For a post sent back, the next step is a revision: `/use-mark:draft` can rewrite it.
 
 ## Reading versus showing
 `show_post` is for the person looking at a post. For reads you do yourself, such as checking several posts' media or blockers, re-reading after a stale rev, or gathering what a task needs, use `get_post`, which draws nothing. `search_posts` already gives each post's `mediaCount`, so "posts without an image" needs no per-post read.

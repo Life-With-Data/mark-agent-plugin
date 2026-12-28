@@ -7,7 +7,7 @@
 // needs scripts, workflows and other clients' files. Those clients keep reading the root.
 //
 // plugins/mark/README.md is written by hand. The rest is
-// copied from the root. Skill front matter is rewritten as plain lines, because the
+// copied from the root, under the name below. Skill front matter is rewritten as plain lines, because the
 // directory takes no `{ }` mappings: name and a quoted description, without Mark's own
 // `metadata`. No dependencies.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -17,9 +17,9 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const out = join(root, "plugins/mark");
 const README = "README.md";
-// The plugin's name in Claude's directory. It can differ from the root's, which every
-// other client uses; skill commands such as /mark:draft follow it.
-const NAME = "mark";
+// The plugin's name in Claude's directory. The root and every other client use "mark".
+// Skill commands follow it: /mark:draft becomes /use-mark:draft in this copy.
+const NAME = "use-mark";
 const check = process.argv.includes("--check");
 const read = (p) => readFileSync(join(root, p), "utf8");
 

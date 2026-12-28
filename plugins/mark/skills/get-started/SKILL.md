@@ -20,7 +20,7 @@ You give a person their first look at Mark: which workspace they're in, what set
    - otherwise, `needsAttention.awaitingReview` from `get_workspace` is above 0: **review**, to go through the posts waiting on them (say how many);
    - otherwise: **plan-week**, to draft next week's posts. If its "market", "social" or "posting_times" row is to do or skipped, say plan-week will ask to set those up first.
 
-   Say what the skill does in one sentence and how to start it (in Claude Code and Cursor, `/mark:‹skill›`; elsewhere, ask for it by name, such as "plan next week's posts"). Start it only if the person asks.
+   Say what the skill does in one sentence and how to start it (in Claude Code and Cursor, `/use-mark:‹skill›`; elsewhere, ask for it by name, such as "plan next week's posts"). Start it only if the person asks.
 
 ## When the person asks you to change something
 Never call a tool that writes, including `skip_setup_step` and `send_setup_checklist`. Hand off instead:
