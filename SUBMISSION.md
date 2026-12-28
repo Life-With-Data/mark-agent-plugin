@@ -11,7 +11,7 @@ Tick a box only with the date and where the evidence is. Don't write tool counts
 - [x] Docs: https://docs.use-mark.com/use-mark-from-ai-agents
 - [x] Privacy: https://www.use-mark.com/legal/privacy, with an AI agents and MCP section. Terms: https://www.use-mark.com/legal/terms. Support: https://www.use-mark.com/support. Anthony approved the published pages on 2026-12-23 (MRK-1614).
 - [x] Reviewer account (MRK-1004): a production user in Astroship, role Member, with a password and no MFA. Clerk offers the email code first, so reviewers enter the email, choose **Use another method**, then **Sign in with your password**. Credentials live in 1Password, never in this repo. Anthropic asks for them by email; other portals have a review field.
-- [ ] **Reviewer workspace content.** On 2026-12-28 Astroship held a real outside organization's brand, leftover QA rows, one post in review and an empty calendar. It needs a made-up or owned brand with sample posts, ideas and keywords before a reviewer or a screenshot sees it. **TODO(Anthony).**
+- [ ] **Reviewer workspace content.** Since 2026-12-28 Astroship shows a made-up company, Brindlemoor Studio (websites for local trades), with a brand profile, personas, pillars, claims, ideas, keywords, three posts in review and two LinkedIn drafts. The earlier outside brand and 25 test posts are gone. What's left of them is retired claims and old AI answer checks, which Mark keeps as history. **TODO(Anthony):** confirm the four sections on the Brand page. A member can draft them, and `check_brand_fit` waits for a person to confirm.
 - [x] Logo: `assets/logo.svg` (square SVG).
 - [x] `tools.json` matches the live server. 2026-12-28: the 115 names the production connector lists are the 115 here.
 
@@ -68,10 +68,10 @@ Anthropic scans the submission and by default approves it as a **Community** con
 
 | # | Prompt | Shows |
 | --- | --- | --- |
-| 1 | Show me the LinkedIn post that's waiting for my review. | Post preview with Approve, Request changes and Reject |
-| 2 | What's on my content calendar this week? | Calendar, 3 days view, slots filled |
-| 3 | Show me Friday's Instagram post. | Preview with an image |
-| 4 | Let's review the pricing blog post. | Long-form preview with the checks to look at |
+| 1 | Show me the X post that's waiting for my review. | Post preview with Approve, Request changes and Reject |
+| 2 | What's on my content calendar for the week of February 15? | Calendar with three posts and open slots |
+| 3 | Show me the LinkedIn draft about quote requests. | Preview with an image |
+| 4 | Let's review the blog post about what a plumber's website costs. | Long-form preview with the checks to look at |
 
 **Checks**
 - [x] Every tool has a `title` and explicit `readOnlyHint` and `destructiveHint`; names are 64 characters or fewer; reads and writes are separate tools; no catch-all tool (`tools.json`, 2026-12-28).
@@ -79,7 +79,7 @@ Anthropic scans the submission and by default approves it as a **Community** con
 - [x] All 50 read-only tools called on production, 2026-12-28 (Agent Leverage): 46 answered, 3 said which account to connect first (Pinterest, YouTube, CMS), 1 was too large.
 - [ ] **Response size.** `get_site_audit` returned 106,000 characters for a 50-page site, and `get_brand_context` 350,000 for a workspace with 570 claims. The policy asks for responses sized to the task.
 - [ ] **Read-only hints.** `check_site_readiness`, `check_ai_assistant_tracking` and a refresh in `suggest_competitors` save data but say read-only (audit in MRK-1166).
-- [ ] The 65 write tools, run by a person or agent on a QA workspace. **Test & launch** asks for confirmation that every tool was run.
+- [ ] The 65 write tools, run by a person or agent. **Test & launch** asks for confirmation that every tool was run. 2026-12-28, on Astroship as the Member reviewer account: 49 worked, and 13 refused with a clear reason because they need an admin, a connected account or a live post (`approve_posts`, `unpublish_post`, `edit_published_post`, `record_post_published`, `resolve_external_post`, `resolve_cms_conflict`, `send_cms_preview`, `start_page_edit`, `set_pinterest_board`, `set_workspace_timezone`, `update_website_cms`, `update_connection_settings`, `dismiss_ai_crawler_404`). Not run: `disconnect_connection`, `send_setup_checklist` (emails members) and `submit_urls_to_indexnow` (tells search engines). Those 16 need an admin run in a workspace with a CMS and accounts connected.
 - [ ] Post preview and calendar seen in claude.ai and Claude Desktop (MRK-1616).
 - [ ] Seven policy acknowledgements and **Submit**. **Anthony only.**
 
@@ -137,13 +137,13 @@ OpenAI needs a new semver on every upload. Build from a version that has never b
 - [x] No `clientSecret`, `test_credentials`, `reviewer_instructions` or non-empty `headers` in either manifest (`check-skills.mjs` enforces this). Reviewer credentials go only in the portal's **Review details**.
 - [ ] ChatGPT custom MCP server connect test (Plugins → + → Add custom MCP server → OAuth): Clerk sign-in, workspace picker, tool list, one read-only call, still connected after the access token expires, and with a Business, Enterprise or Edu account a confirmed approval that shows "via" ChatGPT's client name. Evidence goes on MRK-1061.
 - [ ] Demo recording URL (`review.demo_recording_url`): required for review. Not recorded yet. Record the 5 positive cases in the reviewer workspace, and mention the get-started setup skill (workspace name, what setup is left, and one skill to try next). Then add the URL here or in the portal.
-- [ ] Reviewer account: MRK-1004's production user in the Astroship workspace, as `org:member`, with no MFA, email codes or magic links. Submission waits until MRK-1004 is Done.
+- [x] Reviewer account: MRK-1004's production user in the Astroship workspace, as `org:member`, with no MFA, email codes or magic links.
 - [ ] Domain verification: `https://app.use-mark.com/.well-known/openai-apps-challenge` must return the portal's token as plain text. That route lands in the mark repo only once Anthony has the token.
 - [ ] Upload, automated checks with no blocking findings, submit. **Anthony's OK required** for each step, and again before publishing.
 
 **Open before submitting (audit 2026-12-23):**
 - [x] **Commerce rule.** OpenAI bars links to checkout or upgrade flows. `create_billing_link` is gone from the server and `get_plan_usage` no longer returns an upgrade URL (MRK-1061; mark repo runbook and `tools.json`, checked 2026-12-28).
-- [ ] **Review cases 1 and 2** need posts waiting for review in Astroship. Its review queue was empty on 2026-12-23.
+- [x] **Review cases 1 and 2** need posts waiting for review in Astroship. It has three: an X post, a blog post and a LinkedIn article, dated February 16 to 18, 2027 (2026-12-28). Move the dates on if review runs past then.
 - [ ] **Destructive hints.** 49 write tools have `destructiveHint: false`. OpenAI counts overwrites and sends as destructive, so `submit_post`, `edit_published_post` and `send_setup_checklist` are likely flags. The fix is in Mark's tool inventory, not here.
 - [ ] Identity verification was in review on 2026-12-11.
 - Reviewer instructions (no credentials): "Login URL: https://app.use-mark.com/sign-in. Enter the test email, choose 'Use another method', then 'Sign in with your password'. No email code, MFA or magic link is needed. The account is a Member of one demo workspace, Astroship. When connecting Mark in ChatGPT, sign in the same way, keep Astroship selected on the consent screen and click Allow. A Member can read everything and save drafts and ideas, and cannot approve posts."
