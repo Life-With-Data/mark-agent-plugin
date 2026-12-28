@@ -17,6 +17,9 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const out = join(root, "plugins/mark");
 const README = "README.md";
+// The plugin's name in Claude's directory. It can differ from the root's, which every
+// other client uses; skill commands such as /mark:draft follow it.
+const NAME = "mark";
 const check = process.argv.includes("--check");
 const read = (p) => readFileSync(join(root, p), "utf8");
 
@@ -28,12 +31,12 @@ const skill = (name) => {
   if (value("name") !== name || !description) throw new Error(`skills/${name}/SKILL.md needs a one-line name and description`);
   // A JSON string is a valid YAML double-quoted scalar.
   const quoted = /^"/.test(description) ? description : JSON.stringify(description);
-  return `---\nname: ${name}\ndescription: ${quoted}\n---\n${m[2]}`;
+  return `---\nname: ${name}\ndescription: ${quoted}\n---\n${m[2].replaceAll("/mark:", `/${NAME}:`)}`;
 };
 
 const names = readdirSync(join(root, "skills"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
 const files = new Map([
-  [".claude-plugin/plugin.json", read(".claude-plugin/plugin.json")],
+  [".claude-plugin/plugin.json", read(".claude-plugin/plugin.json").replace('"name": "mark"', `"name": "${NAME}"`)],
   [".mcp.json", read(".mcp.json")],
   ["LICENSE", read("LICENSE")],
   ["assets/logo.svg", read("assets/logo.svg")],
