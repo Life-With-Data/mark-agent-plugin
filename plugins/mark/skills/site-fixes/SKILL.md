@@ -21,21 +21,22 @@ Call `get_setup_status` and read `rows` for the steps this skill needs: "website
 ## Procedure
 1. **Read what's there** (read-only):
    - `get_site_audit`: score, issues by severity, affected pages, the fix plan, and the audit date.
-   - `check_site_readiness`: a fresh scan of robots, llms.txt, structured data and speed.
+   - `list_sites`: the site's stored readiness score and scan date.
    - `get_search_performance`: pages losing clicks, and queries with high impressions but low CTR.
    - For specific pages the user cares about, or top pages with problems: `inspect_url`, which asks Google whether the page is indexed and why. It uses the workspace's Google quota, so inspect at most 5 URLs unless asked.
-2. **✋ Checkpoint: fresh audit.** If the audit is older than 14 days or missing, ask: **"The last audit is from ‹date›. Run a fresh crawl? It costs about $0.075 and takes a few minutes."** On a yes, call `run_site_audit`, tell the user it's running, and poll `get_site_audit` sparingly (every minute or two, at most 10 times). Otherwise continue with the existing audit and state its date.
-3. **Prioritize** with this order: blocks indexing > loses existing traffic > blocks AI agents > everything else. Within each tier, order by traffic at stake.
-4. **Write the fix list** (at most 10 items). Each item gives:
+2. **✋ Checkpoint: fresh readiness scan (optional).** `check_site_readiness` re-scans robots, llms.txt, structured data and speed, and stores a new scan in Mark. Skip it when a scan is stored and the user didn't ask for a fresh one. If they asked for one, that's the yes. If no scan is stored, ask: **"There's no readiness scan for ‹site› yet. Run one and store it in Mark?"** Only call it on a yes. Otherwise say readiness hasn't been scanned.
+3. **✋ Checkpoint: fresh audit.** If the audit is older than 14 days or missing, ask: **"The last audit is from ‹date›. Run a fresh crawl? It costs about $0.075 and takes a few minutes."** On a yes, call `run_site_audit`, tell the user it's running, and poll `get_site_audit` sparingly (every minute or two, at most 10 times). Otherwise continue with the existing audit and state its date.
+4. **Prioritize** with this order: blocks indexing > loses existing traffic > blocks AI agents > everything else. Within each tier, order by traffic at stake.
+5. **Write the fix list** (at most 10 items). Each item gives:
    - **Issue:** plain English, no jargon without a gloss.
    - **Where:** the URL(s).
    - **Evidence:** the audit check, the Search Console numbers, or the `inspect_url` verdict.
    - **Fix:** one or two sentences a developer can act on.
    - **Effort:** S, M or L.
-5. **Re-indexing (optional).** After the user says fixes are live:
+6. **Re-indexing (optional).** After the user says fixes are live:
    - Suggest requesting indexing in Google Search Console for the key URLs. That's done in Search Console; Mark can't do it.
    - **✋ Checkpoint:** ask **"Tell Bing and other IndexNow engines that these ‹N› URLs changed? This can't be recalled."** Only call `submit_urls_to_indexnow` on a yes.
-6. **Close** with the top three fixes restated, and when to re-check (after the next audit, or run `run_site_audit` again once the fixes are deployed).
+7. **Close** with the top three fixes restated, and when to re-check (after the next audit, or run `run_site_audit` again once the fixes are deployed).
 
 ## Rules
 - Never claim a fix will produce a specific ranking or traffic change.
