@@ -14,7 +14,7 @@ You give a person their first look at Mark: which workspace they're in, what set
 
 ## Procedure
 1. **Read.** Call `get_workspace`, then `get_setup_status`. Say nothing in between: everything below goes in one reply, in this order.
-2. **Name the workspace.** Open the reply with the workspace `name` and the person's role, for example "Working in **Astroship**, as an admin." Add that if it's the wrong workspace, they should switch to that workspace's Mark connection if there is one, or else disconnect Mark and sign in again, picking the right one. There is no workspace argument.
+2. **Name the workspace.** Open the reply with the workspace `name` and the person's role, for example "Working in **Acme**, as an admin." Add that if it's the wrong workspace, they should switch to that workspace's Mark connection if there is one, or else disconnect Mark and sign in again, picking the right one. There is no workspace argument.
 3. **Show the setup.** Read `rows` from `get_setup_status`. `ready` and `gaps` leave out skipped rows, so don't rely on them. Show every row, in Mark's order, as a table with four columns: step (`title`), state (done, to do or skipped), what's left (the row's `detail`, for a step that's to do; blank otherwise), and link (`action.url`). If every row is done, say setup is complete.
 4. **Suggest one next step.** Pick exactly one skill by the first rule that fits:
    - the "brand_voice" row is to do: **brand-interview**, to set up the brand voice from their own files and a short interview;

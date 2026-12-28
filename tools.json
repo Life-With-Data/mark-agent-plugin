@@ -417,9 +417,9 @@
       "title": "Check Brand Fit",
       "group": "Posts, review, and calendar",
       "annotations": {
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": true
       },
       "paid": false
@@ -1097,9 +1097,9 @@
       "title": "Suggest Competitors",
       "group": "Keywords and competitors",
       "annotations": {
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": true
       },
       "paid": false
@@ -1161,9 +1161,9 @@
       "group": "Websites and site health",
       "pr": 1,
       "annotations": {
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": true
       },
       "paid": false
@@ -1251,9 +1251,9 @@
       "title": "Estimate AI Search Volume",
       "group": "AI visibility",
       "annotations": {
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": true
       },
       "paid": false
@@ -1275,9 +1275,9 @@
       "title": "Suggest Buyer Questions",
       "group": "AI visibility",
       "annotations": {
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": true
       },
       "paid": false
@@ -1288,9 +1288,9 @@
       "group": "AI visibility",
       "pr": 2,
       "annotations": {
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": true
       },
       "paid": false
