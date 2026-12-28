@@ -62,6 +62,7 @@ for (const dir of skills) {
   const lines = body.split("\n").length;
   if (lines >= 500) err(`${dir}: body is ${lines} lines (keep under 500; move detail to references/)`);
   if (!/connect mark first/i.test(body)) err(`${dir}: must tell the user how to connect Mark when tools are missing`);
+  if (/\b(curl|wget|npx|bunx|uvx|pipx)\b/.test(body)) err(`${dir}: must not name a shell download or run command (Claude's directory refuses it); a tool's reply can carry the line`);
   if (!/✋ Checkpoint/.test(body)) warn.push(`${dir}: no explicit ✋ Checkpoint`);
 
   const refs = toolRefs(body);

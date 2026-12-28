@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mark": {
+      "type": "http",
+      "url": "https://app.use-mark.com/mcp"
+    }
+  }
+}
