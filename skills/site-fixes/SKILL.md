@@ -21,7 +21,7 @@ Call `get_setup_status` and read `rows` for the steps this skill needs: "website
 
 ## Procedure
 1. **Read what's there** (read-only):
-   - `get_site_audit`: score, issues by severity, affected pages, the fix plan, and the audit date.
+   - `get_site_audit`: score, issues by severity, affected pages, the fix plan, and the audit date. It lists each failing check once with a few of its pages. For each fix you'll recommend, call it again with `check` to get the evidence on every failing page.
    - `list_sites`: the site's stored readiness score and scan date.
    - `get_search_performance`: pages losing clicks, and queries with high impressions but low CTR.
    - For specific pages the user cares about, or top pages with problems: `inspect_url`, which asks Google whether the page is indexed and why. It uses the workspace's Google quota, so inspect at most 5 URLs unless asked.
