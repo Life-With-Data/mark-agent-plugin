@@ -1,5 +1,5 @@
 {
-  "$comment": "Lockfile of 115 Mark MCP tool names, titles and annotations matching the live server. scripts/check-skills.mjs fails if a skill references a tool not listed here. Update in the same PR as any server-side rename.",
+  "$comment": "Lockfile of 116 Mark MCP tool names, titles and annotations matching the live server. scripts/check-skills.mjs fails if a skill references a tool not listed here. Update in the same PR as any server-side rename.",
   "server": "https://app.use-mark.com/mcp",
   "tools": [
     {
@@ -30,6 +30,18 @@
     {
       "name": "set_workspace_timezone",
       "title": "Set Workspace Timezone",
+      "group": "Workspace and brand",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "paid": false
+    },
+    {
+      "name": "set_email_preferences",
+      "title": "Set Email Preferences",
       "group": "Workspace and brand",
       "annotations": {
         "readOnlyHint": false,
